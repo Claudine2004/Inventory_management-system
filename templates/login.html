@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15364f">
+  <title>Sign in · Inventory Desk</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="login-body">
+  <main class="login-layout">
+    <section class="login-showcase">
+      <a class="login-brand" href="{{ url_for('login') }}"><span class="login-brand-icon"><i class="fa-solid fa-boxes-stacked"></i></span><span>Inventory Desk<small>STOCK MANAGEMENT</small></span></a>
+      <div class="showcase-copy">
+        <span class="showcase-label"><i class="fa-solid fa-chart-line me-2"></i>YOUR INVENTORY, IN FOCUS</span>
+        <h1>Know your stock.<br><span>Run with confidence.</span></h1>
+        <p>Keep products organized, track every stock movement and spot low inventory before it slows you down.</p>
+        <div class="showcase-visual" aria-hidden="true">
+          <div class="visual-grid"></div>
+          <div class="visual-box box-one"><i class="fa-solid fa-box"></i></div>
+          <div class="visual-box box-two"><i class="fa-solid fa-box-open"></i></div>
+          <div class="visual-box box-three"><i class="fa-solid fa-boxes-stacked"></i></div>
+          <div class="visual-tag"><span></span>Inventory at a glance</div>
+        </div>
+      </div>
+      <div class="showcase-footer"><span>Simple, reliable inventory control.</span><span>IMS · 2026</span></div>
+    </section>
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="mobile-brand"><span class="login-brand-icon"><i class="fa-solid fa-boxes-stacked"></i></span>Inventory Desk</div>
+        <div class="login-heading-icon"><i class="fa-solid fa-arrow-right-to-bracket"></i></div>
+        <div class="eyebrow">WELCOME BACK</div>
+        <h2>Sign in to your account</h2>
+        <p class="login-subtitle">Enter your credentials to open your inventory workspace.</p>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show py-2" role="alert">{{ message }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+          {% endfor %}
+        {% endwith %}
+        <form method="post" action="{{ url_for('login', next=request.args.get('next', '')) }}" class="login-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label for="username" class="form-label">Username</label>
+          <div class="login-input"><i class="fa-regular fa-user"></i><input id="username" name="username" class="form-control" autocomplete="username" placeholder="Enter your username" required autofocus></div>
+          <label for="password" class="form-label password-label">Password</label>
+          <div class="login-input"><i class="fa-solid fa-lock"></i><input id="password" name="password" type="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="password-toggle" aria-label="Show password" id="togglePassword"><i class="fa-regular fa-eye"></i></button></div>
+          <button type="submit" class="btn login-submit">Sign in <i class="fa-solid fa-arrow-right ms-2"></i></button>
+        </form>
+        <div class="login-security"><i class="fa-solid fa-shield-halved"></i><span>Your password is protected with secure hashing.</span></div>
+        <div class="login-copyright">Inventory Management System</div>
+      </div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById("togglePassword").addEventListener("click", function () {
+      const password = document.getElementById("password");
+      const show = password.type === "password";
+      password.type = show ? "text" : "password";
+      this.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      this.innerHTML = '<i class="fa-regular ' + (show ? "fa-eye-slash" : "fa-eye") + '"></i>';
+    });
+  </script>
+</body>
+</html>
