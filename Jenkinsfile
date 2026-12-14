@@ -3,6 +3,10 @@ pipeline {
     options {
         timestamps()
     }
+    environment {
+        ComSpec = 'C:\\Windows\\System32\\cmd.exe'
+        SystemRoot = 'C:\\Windows'
+    }
     stages {
         stage('Checkout') {
             steps {
