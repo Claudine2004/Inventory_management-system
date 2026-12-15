@@ -24,7 +24,9 @@
     <div class="card-header bg-white border-0 p-3 d-flex flex-wrap justify-content-between align-items-center gap-2"><div><h2 class="section-title mb-1">Products</h2><small class="text-secondary">Search by product name and manage stock.</small></div>
       <form class="d-flex gap-2" method="get"><input class="form-control form-control-sm search-input" name="q" value="{{ search }}" placeholder="Search products..." aria-label="Search by name"><button class="btn btn-sm btn-outline-primary">Search</button>{% if search or show_low %}<a class="btn btn-sm btn-light" href="/">Reset</a>{% endif %}</form>
     </div>
-    <div class="px-3 pb-2"><a class="badge rounded-pill text-decoration-none {{ 'text-bg-warning' if show_low else 'text-bg-light text-secondary' }}" href="{{ url_for('index', low='' if show_low else '1', q=search) }}"><i class="fa-solid fa-filter me-1"></i>{{ 'All products' if show_low else 'Low stock only' }}</a></div>
+
+    
+    <div class="px-4 pb-2"><a class="badge rounded-pill text-decoration-none {{ 'text-bg-warning' if show_low else 'text-bg-light text-secondary' }}" href="{{ url_for('index', low='' if show_low else '1', q=search) }}"><i class="fa-solid fa-filter me-1"></i>{{ 'All products' if show_low else 'Low stock only' }}</a></div>
     <div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Quantity</th><th>Minimum</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody>
       {% for product in products %}<tr>
         <td><strong>{{ product.name }}</strong><small class="d-block text-secondary">#{{ product.id }}</small></td><td>{{ product.category or '—' }}</td><td>{{ "%.2f"|format(product.price) }}</td><td class="fw-semibold">{{ product.quantity }}</td><td>{{ product.min_stock }}</td>
